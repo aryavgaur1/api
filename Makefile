@@ -163,7 +163,15 @@ helm-test: $(HELM) ## Test helm chart
 	test "$$(grep -c '^  labels:$$' "$$tmp")" -eq 0; \
 	test "$$(grep -c '^  annotations:$$' "$$tmp")" -eq 0; \
 	test "$$(grep -c '^    test: foo$$' "$$custom")" -eq "$$expected"; \
-	test "$$(grep -c '^    test: bar$$' "$$custom")" -eq "$$expected"
+	test "$$(grep -c '^    test: bar$$' "$$custom")" -eq "$$expected"; \
+	for field in labels annotations; do \
+		if $(HELM) template kyverno-api charts/kyverno-api \
+			--set "$$field.test=true" > "$$tmp" 2>&1; then \
+			echo "Expected a non-string $$field value to fail schema validation" >&2; \
+			exit 1; \
+		fi; \
+		grep -E "(/$$field/test|$$field[.]test)" "$$tmp"; \
+	done
 
 ##################
 # VERIFY CODEGEN #

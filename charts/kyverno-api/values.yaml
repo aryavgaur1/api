@@ -1,7 +1,7 @@
-# -- Additional CRDs annotations
+# -- Additional CRD annotations. Values must be strings.
 annotations: {}
   # argocd.argoproj.io/sync-options: Replace=true
   # strategy.spinnaker.io/replace: 'true'
 
-# -- Additional CRDs labels
+# -- Additional CRD labels. Values must be strings.
 labels: {}
